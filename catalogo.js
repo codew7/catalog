@@ -324,7 +324,7 @@
                 clave: codigo || nombre,
                 categoria, codigo, nombre, precio,
                 costo,
-                imagenes: imagenes.filter(u => /^https?:\/\//i.test(u) || /\.(jpe?g|png|gif|webp)$/i.test(u)),
+                imagenes: imagenes.filter(u => /^https?:\/\//i.test(u) || /\.(jpe?g|png|gif|webp)$/i.test(u)).map(conVersionImagen),
                 stock: leerStock(f[COL.STOCK]),
                 fecha: parsearFecha(f[COL.FECHA]),
                 descripcion: String(f[COL.DESCRIPCION] || '').trim(),
@@ -442,6 +442,14 @@
     }
 
     function urlImagenRespaldo() { return 'no-disponible.png'; }
+
+    // Agrega la versión de las fotos (VERSION_IMAGENES, config.js) para que el
+    // navegador baje de nuevo las que se reemplazaron con el mismo nombre.
+    function conVersionImagen(url) {
+        const v = typeof VERSION_IMAGENES !== 'undefined' ? String(VERSION_IMAGENES).trim() : '';
+        if (!v) return url;
+        return url + (url.includes('?') ? '&' : '?') + 'v=' + encodeURIComponent(v);
+    }
 
     function cargarGrid(lista) {
         const grid = $('catalogo');

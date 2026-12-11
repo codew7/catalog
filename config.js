@@ -51,3 +51,7 @@ const FIREBASE_HOME_POINT = {
 // Enlace del pedido (pedidos.html) y su versión: igual que PEDIDOS_VERSION
 // en CatalogoWeb/catalogoInterior.js.
 const PEDIDOS_HP = { version: '20260316', urlPedidos: 'https://www.home-point.com.ar/pedidos.html' };
+// Versión de las fotos de los artículos (se agrega como ?v= a sus URLs): igual que
+// CACHE_VERSION en CatalogoWeb. No cambiarla a mano: la sube
+// CatalogoWeb/scripts/Subir version imagenes.bat junto con la de CatalogoWeb.
+const VERSION_IMAGENES = '2.3';
